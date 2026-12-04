@@ -11,16 +11,28 @@
 #ifndef P2P_BASE_CANDIDATE_PAIR_INTERFACE_H_
 #define P2P_BASE_CANDIDATE_PAIR_INTERFACE_H_
 
-namespace cricket {
+#include "api/candidate.h"
 
-class Candidate;
+namespace cricket {
 
 class CandidatePairInterface {
  public:
   virtual ~CandidatePairInterface() {}
 
-  virtual const Candidate& local_candidate() const = 0;
-  virtual const Candidate& remote_candidate() const = 0;
+  virtual const webrtc::Candidate& local_candidate() const = 0;
+  virtual const webrtc::Candidate& remote_candidate() const = 0;
+};
+
+// Specific implementation of the interface, suitable for being a
+// data member of other structs.
+struct CandidatePair final : public CandidatePairInterface {
+  ~CandidatePair() override = default;
+
+  const webrtc::Candidate& local_candidate() const override { return local; }
+  const webrtc::Candidate& remote_candidate() const override { return remote; }
+
+  webrtc::Candidate local;
+  webrtc::Candidate remote;
 };
 
 }  // namespace cricket

@@ -9,7 +9,7 @@
 #include "skyway/content/audio/voice_detection/audio_level_calculator.hpp"
 #include "skyway/core/interface/remote_media_stream.hpp"
 
-namespace rtc {
+namespace webrtc {
 class Thread;
 }
 
@@ -25,7 +25,7 @@ public:
         : RemoteAudioStream(id, track, nullptr) {}
     RemoteAudioStream(const std::string& id,
                       rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track,
-                      rtc::Thread* signaling_thread);
+                      webrtc::Thread* signaling_thread);
     rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> GetTrack() const override;
     ~RemoteAudioStream();
 
@@ -41,7 +41,7 @@ public:
 private:
     std::atomic<bool> is_disposed_ = false;
     rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track_;
-    rtc::Thread* signaling_thread_ = nullptr;
+    webrtc::Thread* signaling_thread_ = nullptr;
     std::unique_ptr<content::audio::AudioTrackSinkImpl> audio_track_sink_impl_;
     std::shared_ptr<content::audio::voice_detection::AudioLevelCalculator> audio_level_calculator_;
 };

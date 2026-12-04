@@ -15,10 +15,11 @@ namespace skyway {
 namespace core {
 namespace interface {
 
+class RemoteMember;
+
 enum class PublicationState { kEnabled, kDisabled, kCanceled };
 
-class Publication : public std::enable_shared_from_this<Publication>,
-                    public ConnectionStateChangeNotifiable {
+class Publication : public std::enable_shared_from_this<Publication> {
 public:
     class EventListener {
     public:
@@ -38,7 +39,9 @@ public:
 
         virtual void OnStateChanged() {}
 
-        virtual void OnConnectionStateChanged(const core::ConnectionState new_state) {}
+        virtual void OnConnectionStateChanged(
+            std::shared_ptr<interface::RemoteMember> remote_member,
+            const core::ConnectionState new_state) {}
     };
 
     class InternalListener {
@@ -114,6 +117,8 @@ public:
     virtual void OnMetadataUpdated(const std::string& metadata)                        = 0;
     virtual void OnEnabled()                                                           = 0;
     virtual void OnDisabled()                                                          = 0;
+    virtual void OnConnectionStateChanged(const std::string& remote_member_id,
+                                          const ConnectionState new_state)             = 0;
 };
 
 }  // namespace interface

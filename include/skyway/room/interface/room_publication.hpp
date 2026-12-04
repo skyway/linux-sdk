@@ -8,6 +8,7 @@
 #include "skyway/domain/domain.hpp"
 #include "skyway/media/stream/interface/local/local_stream.hpp"
 #include "skyway/room/interface/local_room_member.hpp"
+#include "skyway/room/interface/remote_room_member.hpp"
 #include "skyway/room/interface/room_member.hpp"
 #include "skyway/room/interface/room_subscription.hpp"
 #include "skyway/room/types.hpp"
@@ -47,9 +48,18 @@ public:
         /// @brief Publicationの状態(Enabled, Disabled, Canceled)が変化した後にコールされるイベント
         virtual void OnStateChanged() {}
 
+        /// @deprecated 本イベントは非推奨です。代わりに引数にsubscriberを持つ
+        /// OnConnectionStateChanged(std::shared_ptr<RemoteRoomMember>, const ConnectionState)
+        /// を利用してください。
         /// @brief Publicationの接続状態が変化した後にコールされるイベント
         /// @param new_state 接続状態
-        virtual void OnConnectionStateChanged(const ConnectionState new_state) {}
+        [[deprecated]] virtual void OnConnectionStateChanged(const ConnectionState new_state) {}
+
+        /// @brief Publicationの接続状態が変化した後にコールされるイベント
+        /// @param subscriber 接続先のRemoteRoomMember。SFUでPublishしている場合はnullptrです。
+        /// @param new_state 接続状態
+        virtual void OnConnectionStateChanged(std::shared_ptr<RemoteRoomMember> subscriber,
+                                              const ConnectionState new_state) {}
     };
     virtual ~RoomPublication() = default;
     /// @brief Idを取得します。

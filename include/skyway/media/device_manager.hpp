@@ -75,8 +75,8 @@ public:
 private:
     static rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> peer_connection_factory_;
     static rtc::scoped_refptr<webrtc::AudioDeviceModule> adm_;
-    static std::unique_ptr<rtc::Thread> signaling_thread_;
-    static std::unique_ptr<rtc::Thread> worker_thread_;
+    static std::unique_ptr<webrtc::Thread> signaling_thread_;
+    static std::unique_ptr<webrtc::Thread> worker_thread_;
     static std::unique_ptr<webrtc::TaskQueueFactory> task_queue_factory_;
     static AudioBackendType audio_backend_;
 };

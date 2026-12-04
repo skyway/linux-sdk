@@ -7,7 +7,7 @@
 
 #include "skyway/plugin/sfu_bot_plugin/abstract/transport.hpp"
 
-namespace rtc {
+namespace webrtc {
 class Thread;
 }
 
@@ -31,7 +31,7 @@ public:
 
     virtual rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> GetTrack(
         const ConsumerId& consumer_id) const                             = 0;
-    virtual rtc::Thread* GetSignalingThread() const                      = 0;
+    virtual webrtc::Thread* GetSignalingThread() const                   = 0;
     virtual void Close(const ConsumerId& consumer_id)                    = 0;
     virtual nlohmann::json GetStats(const ConsumerId& consumer_id) const = 0;
 

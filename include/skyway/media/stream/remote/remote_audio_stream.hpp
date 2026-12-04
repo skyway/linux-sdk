@@ -49,7 +49,7 @@ private:
                     int sample_rate,
                     size_t number_of_channels,
                     size_t number_of_frames,
-                    absl::optional<int64_t>) override;
+                    std::optional<int64_t>) override;
 
     private:
         std::shared_ptr<interface::remote::RemoteAudioStream::Listener> listener_;

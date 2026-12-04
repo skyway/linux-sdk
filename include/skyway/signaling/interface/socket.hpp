@@ -28,6 +28,8 @@ public:
 
     virtual bool IsOpen() = 0;
 
+    virtual bool IsConnecting() = 0;
+
     virtual void Dispose() = 0;
 };
 

@@ -51,14 +51,15 @@ private:
     public:
         CoreEventListenerAdapter(RoomPublication* outer);
         void OnUnpublished();
-        void OnSubscribed(std::shared_ptr<core::interface::Subscription> subscription);
-        void OnUnsubscribed(std::shared_ptr<core::interface::Subscription> subscription);
-        void OnSubscriptionListChanged();
-        void OnMetadataUpdated(const std::string& metadata);
-        void OnEnabled();
-        void OnDisabled();
-        void OnStateChanged();
-        void OnConnectionStateChanged(const core::ConnectionState new_state);
+        void OnSubscribed(std::shared_ptr<core::interface::Subscription> subscription) override;
+        void OnUnsubscribed(std::shared_ptr<core::interface::Subscription> subscription) override;
+        void OnSubscriptionListChanged() override;
+        void OnMetadataUpdated(const std::string& metadata) override;
+        void OnEnabled() override;
+        void OnDisabled() override;
+        void OnStateChanged() override;
+        void OnConnectionStateChanged(std::shared_ptr<core::interface::RemoteMember> remote_member,
+                                      const core::ConnectionState new_state) override;
 
     private:
         RoomPublication* outer_;
@@ -68,6 +69,8 @@ private:
     public:
         OriginEventListenerAdapter(RoomPublication* outer);
         void OnMetadataUpdated(const std::string& metadata) override;
+        void OnConnectionStateChanged(std::shared_ptr<core::interface::RemoteMember> remote_member,
+                                      const core::ConnectionState new_state) override;
 
     private:
         RoomPublication* outer_;
@@ -81,7 +84,8 @@ private:
     void OnEnabled();
     void OnDisabled();
     void OnStateChanged();
-    void OnConnectionStateChanged(const core::ConnectionState new_state);
+    void OnConnectionStateChanged(std::shared_ptr<core::interface::RemoteMember> remote_member,
+                                  const core::ConnectionState new_state);
     void SetStream(std::shared_ptr<media::stream::interface::local::LocalStream> stream);
     domain::PublicationType ConvertToPlatformPublicationType(model::PublicationType type);
     PublicationState ConvertToPlatformPublicationState(core::interface::PublicationState state);

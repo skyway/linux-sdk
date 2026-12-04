@@ -113,7 +113,7 @@ $(document).ready(function(){initNavTree('rtp__capturer__video__source_8hpp_sour
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span> </div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="preprocessor">#include &lt;cstdint&gt;</span></div>
 <div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
-<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;api/field_trials.h&gt;</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#include &lt;api/environment/environment.h&gt;</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;video/rtp_video_stream_receiver2.h&gt;</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
 <div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &quot;skyway/global/interface/worker.hpp&quot;</span></div>
@@ -139,7 +139,7 @@ $(document).ready(function(){initNavTree('rtp__capturer__video__source_8hpp_sour
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                           std::shared_ptr&lt;codec::VideoCodec&gt; codec,</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>                           std::unique_ptr&lt;network::interface::UdpServer&gt; udp_server,</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>                           std::shared_ptr&lt;interface::RtpCapturerVideoSourceRepository&gt; repository,</div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>                           std::unique_ptr&lt;rtc::Thread&gt; depacketize_th);</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>                           std::unique_ptr&lt;webrtc::Thread&gt; depacketize_th);</div>
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <a class="code hl_function" href="classskyway_1_1media_1_1rtp_1_1interface_1_1_rtp_capturer_video_source.html#ab71ebc31afc16c8f0f9873b4c736a3a2">~RtpCapturerVideoSource</a>();</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span> </div>
 <div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classskyway_1_1media_1_1rtp_1_1_rtp_capturer_video_source.html#a99e4d57d975be591e55b5967be674def">   47</a></span>    <span class="keyword">static</span> std::shared_ptr&lt;RtpCapturerVideoSource&gt; <a class="code hl_function" href="classskyway_1_1media_1_1rtp_1_1_rtp_capturer_video_source.html#a99e4d57d975be591e55b5967be674def">Create</a>(</div>
@@ -167,14 +167,14 @@ $(document).ready(function(){initNavTree('rtp__capturer__video__source_8hpp_sour
 <div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>    webrtc::VideoReceiveStreamInterface::Config CreateRtpVideoStreamReceiver2Config();</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span> </div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>    std::shared_ptr&lt;codec::VideoCodec&gt; codec_;</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    std::unique_ptr&lt;rtc::Thread&gt; depacketize_th_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>    std::unique_ptr&lt;webrtc::Thread&gt; depacketize_th_ = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>    <a class="code hl_struct" href="structskyway_1_1media_1_1rtp_1_1interface_1_1_rtp_capturer_video_source_options.html">interface::RtpCapturerVideoSourceOptions</a> options_;</div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    RtcpTransport transport_;</div>
 <div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    rtc::scoped_refptr&lt;I420CapturerVideoSource::I420InternalCapturerVideoSource&gt; source_;</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>    std::unique_ptr&lt;network::interface::UdpServer&gt; udp_server_;</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>    std::mutex callbacks_mtx_;</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>    std::unordered_set&lt;webrtc::EncodedImageCallback*&gt; callbacks_;</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    std::unique_ptr&lt;webrtc::FieldTrials&gt; trials_ = <span class="keyword">nullptr</span>;</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>    webrtc::Environment env_;</div>
 <div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>    webrtc::VideoReceiveStreamInterface::Config config_;</div>
 <div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>    std::unique_ptr&lt;webrtc::TaskQueueBase, webrtc::TaskQueueDeleter&gt; encoded_image_queue_ = <span class="keyword">nullptr</span>;</div>
 <div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    std::unique_ptr&lt;webrtc::RtpVideoStreamReceiver2&gt; receiver_                            = <span class="keyword">nullptr</span>;</div>

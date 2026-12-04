@@ -10,6 +10,7 @@
 #include <api/rtp_transceiver_interface.h>
 
 #include <atomic>
+#include <unordered_map>
 
 #include "skyway/analytics/interface/analytics_client.hpp"
 #include "skyway/core/interface/ice_manager.hpp"
@@ -65,14 +66,16 @@ private:
     bool Answer(const std::string& remote_sdp);
     void SetupTransportAccessForStream();
     bool IsInvalidSignalingState();
+    void AddSubscription(std::shared_ptr<core::interface::Subscription> subscription);
     void AddConnectionStateChangedTask(const core::ConnectionState new_state);
     void NotifyConnectionStateChanged(const core::ConnectionState new_state);
-    std::optional<std::weak_ptr<core::interface::Subscription>> FindSubscription(
-        const std::string& stream_id);
 
     std::weak_ptr<core::interface::Subscription> target_subscription_;
     std::mutex subscriptions_mutex_;
     std::vector<std::weak_ptr<core::interface::Subscription>> subscriptions_;
+    std::mutex data_streams_mutex_;
+    std::unordered_map<std::string, std::weak_ptr<core::stream::remote::RemoteDataStream>>
+        data_streams_;
     std::mutex publication_info_mutex_;
     std::vector<dto::ProducePayloadPayloadInfo> publication_info_;
     std::atomic<bool> is_receiver_disposed_              = false;

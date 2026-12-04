@@ -143,7 +143,7 @@ $(document).ready(function(){initNavTree('i420__capturer__video__source_8hpp_sou
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>                    <span class="keywordtype">int</span> stride_v,</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                    uint16_t frame_id);</div>
 <div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordtype">bool</span> is_screencast() <span class="keyword">const override</span>;</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        absl::optional&lt;bool&gt; needs_denoising() <span class="keyword">const override</span>;</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        std::optional&lt;bool&gt; needs_denoising() <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        webrtc::MediaSourceInterface::SourceState state() <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        <span class="keywordtype">bool</span> remote() <span class="keyword">const override</span>;</div>
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>

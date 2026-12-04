@@ -5,6 +5,7 @@
 #ifndef SKYWAY_MEDIA_PASSTHROUGH_VIDEO_ENCODER_FACTORY_HPP_
 #define SKYWAY_MEDIA_PASSTHROUGH_VIDEO_ENCODER_FACTORY_HPP_
 
+#include "api/environment/environment.h"
 #include "api/video_codecs/video_encoder_factory.h"
 #include "skyway/media/rtp/passthrough_video_encoder.hpp"
 
@@ -17,8 +18,8 @@ public:
     PassthroughVideoEncoderFactory(
         std::shared_ptr<interface::RtpCapturerVideoSourceRepository> source_repo);
     std::vector<webrtc::SdpVideoFormat> GetSupportedFormats() const override;
-    std::unique_ptr<webrtc::VideoEncoder> CreateVideoEncoder(
-        const webrtc::SdpVideoFormat& format) override;
+    std::unique_ptr<webrtc::VideoEncoder> Create(const webrtc::Environment& env,
+                                                 const webrtc::SdpVideoFormat& format) override;
 
 private:
     std::weak_ptr<interface::RtpCapturerVideoSourceRepository> source_repo_;

@@ -7,7 +7,7 @@
 
 #include <cstdint>
 
-#include <api/field_trials.h>
+#include <api/environment/environment.h>
 #include <video/rtp_video_stream_receiver2.h>
 
 #include "skyway/global/interface/worker.hpp"
@@ -33,7 +33,7 @@ public:
                            std::shared_ptr<codec::VideoCodec> codec,
                            std::unique_ptr<network::interface::UdpServer> udp_server,
                            std::shared_ptr<interface::RtpCapturerVideoSourceRepository> repository,
-                           std::unique_ptr<rtc::Thread> depacketize_th);
+                           std::unique_ptr<webrtc::Thread> depacketize_th);
     ~RtpCapturerVideoSource();
     /// @endcond
 
@@ -75,14 +75,14 @@ private:
     webrtc::VideoReceiveStreamInterface::Config CreateRtpVideoStreamReceiver2Config();
 
     std::shared_ptr<codec::VideoCodec> codec_;
-    std::unique_ptr<rtc::Thread> depacketize_th_ = nullptr;
+    std::unique_ptr<webrtc::Thread> depacketize_th_ = nullptr;
     interface::RtpCapturerVideoSourceOptions options_;
     RtcpTransport transport_;
     rtc::scoped_refptr<I420CapturerVideoSource::I420InternalCapturerVideoSource> source_;
     std::unique_ptr<network::interface::UdpServer> udp_server_;
     std::mutex callbacks_mtx_;
     std::unordered_set<webrtc::EncodedImageCallback*> callbacks_;
-    std::unique_ptr<webrtc::FieldTrials> trials_ = nullptr;
+    webrtc::Environment env_;
     webrtc::VideoReceiveStreamInterface::Config config_;
     std::unique_ptr<webrtc::TaskQueueBase, webrtc::TaskQueueDeleter> encoded_image_queue_ = nullptr;
     std::unique_ptr<webrtc::RtpVideoStreamReceiver2> receiver_                            = nullptr;

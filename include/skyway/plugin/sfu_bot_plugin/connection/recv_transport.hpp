@@ -26,7 +26,7 @@ public:
 
     rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> GetTrack(
         const ConsumerId& consumer_id) const override;
-    rtc::Thread* GetSignalingThread() const override;
+    webrtc::Thread* GetSignalingThread() const override;
     void Close(const ConsumerId& consumer_id) override;
     nlohmann::json GetStats(const ConsumerId& consumer_id) const override;
 

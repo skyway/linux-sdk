@@ -18,9 +18,10 @@ namespace mediasoupclient
 		class PrivateListener
 		{
 		public:
+			virtual ~PrivateListener()               = default;
 			virtual void OnClose(Producer* producer) = 0;
 			virtual void OnReplaceTrack(
-			  const Producer* producer, rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> newTrack) = 0;
+			  const Producer* producer, webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> newTrack) = 0;
 			virtual void OnSetMaxSpatialLayer(const Producer* producer, uint8_t maxSpatialLayer) = 0;
 			virtual nlohmann::json OnGetStats(const Producer* producer)                          = 0;
 		};
@@ -29,6 +30,7 @@ namespace mediasoupclient
 		class Listener
 		{
 		public:
+			virtual ~Listener()                               = default;
 			virtual void OnTransportClose(Producer* producer) = 0;
 		};
 
@@ -38,8 +40,8 @@ namespace mediasoupclient
 		  Listener* listener,
 		  const std::string& id,
 		  const std::string& localId,
-		  rtc::scoped_refptr<webrtc::RtpSenderInterface> rtpSender,
-		  rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track,
+		  webrtc::scoped_refptr<webrtc::RtpSenderInterface> rtpSender,
+		  webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track,
 		  const nlohmann::json& rtpParameters,
 		  const nlohmann::json& appData);
 
@@ -48,8 +50,8 @@ namespace mediasoupclient
 		const std::string& GetLocalId() const;
 		bool IsClosed() const;
 		std::string GetKind() const;
-		rtc::scoped_refptr<webrtc::RtpSenderInterface> GetRtpSender() const;
-		rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> GetTrack() const;
+		webrtc::scoped_refptr<webrtc::RtpSenderInterface> GetRtpSender() const;
+		webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> GetTrack() const;
 		const nlohmann::json& GetRtpParameters() const;
 		bool IsPaused() const;
 		uint8_t GetMaxSpatialLayer() const;
@@ -58,7 +60,7 @@ namespace mediasoupclient
 		nlohmann::json GetStats() const;
 		void Pause();
 		void Resume();
-		void ReplaceTrack(rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track);
+		void ReplaceTrack(webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track);
 		void SetMaxSpatialLayer(uint8_t spatialLayer);
 
 	private:
@@ -79,9 +81,9 @@ namespace mediasoupclient
 		// Closed flag.
 		bool closed{ false };
 		// Associated RTCRtpSender.
-		rtc::scoped_refptr<webrtc::RtpSenderInterface> rtpSender{ nullptr };
+		webrtc::scoped_refptr<webrtc::RtpSenderInterface> rtpSender{ nullptr };
 		// Local track.
-		rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track{ nullptr };
+		webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track{ nullptr };
 		// RTP parameters.
 		nlohmann::json rtpParameters;
 		// Paused flag.

@@ -8,6 +8,7 @@
 #include <Transport.hpp>
 #include <optional>
 
+#include "skyway/core/connection_state.hpp"
 #include "skyway/core/interface/local_media_stream.hpp"
 #include "skyway/core/interface/publication.hpp"
 #include "skyway/plugin/sfu_bot_plugin/forwarding.hpp"
@@ -24,6 +25,7 @@ class Sender : public interface::SendTransport::Listener,
                public mediasoupclient::Producer::Listener,
                public core::interface::Publication::InternalListener,
                public core::interface::Publication::Callback,
+               public core::ConnectionStateChangeNotifiable,
                public std::enable_shared_from_this<Sender> {
 public:
     Sender(const std::string& local_person_id,
@@ -52,6 +54,8 @@ public:
 
     const std::optional<nlohmann::json> GetStatsReport(
         std::shared_ptr<core::interface::Publication> publication) override;
+
+    void OnConnectionStateChanged(const core::ConnectionState new_state) override;
 
 private:
     void CleanupSenderState();

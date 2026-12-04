@@ -98,8 +98,11 @@ private:
 
     void AddConnectionStateChangedTask(const core::ConnectionState new_state);
     void NotifyConnectionStateChanged(const core::ConnectionState new_state);
+    void NotifyCurrentConnectionState(std::shared_ptr<core::interface::Publication> publication,
+                                      const uint64_t notified_count_on_added);
     void UpdateIceServers();
-    void AddPublication(std::shared_ptr<core::interface::Publication> publication);
+
+    uint64_t AddPublication(std::shared_ptr<core::interface::Publication> publication);
     void RemovePublication(std::shared_ptr<core::interface::Publication> publication);
     void RemoveFromPublication(std::shared_ptr<core::interface::Publication> publication);
     void Reconnect(int max_ice_restart_count);
@@ -119,6 +122,8 @@ private:
     core::interface::IceManager* ice_manager_;
     std::atomic<bool> is_sender_disposed_                = false;
     std::atomic<core::ConnectionState> connection_state_ = core::ConnectionState::kNew;
+
+    uint64_t connection_state_notified_count_ = 0;
 
 public:
     friend class P2PConnectionTest;
