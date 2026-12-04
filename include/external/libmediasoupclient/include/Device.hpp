@@ -61,10 +61,8 @@ namespace mediasoupclient
 	private:
 		// Loaded flag.
 		bool loaded{ false };
-		// Extended RTP capabilities for sending media.
-		nlohmann::json sendExtendedRtpCapabilities;
-		// Extended RTP capabilities for receiving media.
-		nlohmann::json recvExtendedRtpCapabilities;
+		// Extended RTP capabilities.
+		std::function<nlohmann::json(nlohmann::json&)> getSendExtendedRtpCapabilities;
 		// Local RTP capabilities for sending media.
 		nlohmann::json sendRtpCapabilities;
 		// Local RTP capabilities for receiving media.

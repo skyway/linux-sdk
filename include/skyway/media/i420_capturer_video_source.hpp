@@ -38,7 +38,7 @@ public:
                     int stride_v,
                     uint16_t frame_id);
         bool is_screencast() const override;
-        absl::optional<bool> needs_denoising() const override;
+        std::optional<bool> needs_denoising() const override;
         webrtc::MediaSourceInterface::SourceState state() const override;
         bool remote() const override;
 

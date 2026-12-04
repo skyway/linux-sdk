@@ -43,6 +43,7 @@ public:
     bool Connect() override;
     bool Send(const ClientEvent& event) override;
     bool IsOpen() override;
+    bool IsConnecting() override;
     void Dispose() override;
 
     void OnMessage(const std::string& message) override;

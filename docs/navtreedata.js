@@ -48,7 +48,7 @@ var NAVTREEINDEX =
 [
 "abstract_2local__room__member_8hpp_source.html",
 "classskyway_1_1room_1_1interface_1_1_room_member.html",
-"remote__room__member_8hpp_source.html"
+"remote_2remote__video__stream_8hpp_source.html"
 ];
 
 var SYNCONMSG = 'クリックで同期表示が無効になります';

@@ -63,9 +63,11 @@ public:
     void OnMetadataUpdated(const std::string& metadata) override;
     void OnEnabled() override;
     void OnDisabled() override;
-    void OnConnectionStateChanged(const ConnectionState new_state) override;
+    void OnConnectionStateChanged(const std::string& remote_member_id,
+                                  const ConnectionState new_state) override;
 
 private:
+    std::shared_ptr<interface::RemoteMember> FindRemoteMember(const std::string& remote_member_id);
     void DispatchPublicationListeners(
         std::function<void(interface::Publication::EventListener*)> fn);
 

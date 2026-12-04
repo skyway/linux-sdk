@@ -30,7 +30,7 @@ namespace mediasoupclient
 	public:
 		struct DataChannel
 		{
-			rtc::scoped_refptr<webrtc::DataChannelInterface> dataChannel;
+			webrtc::scoped_refptr<webrtc::DataChannelInterface> dataChannel;
 			nlohmann::json sctpStreamParameters;
 		};
 
@@ -58,7 +58,7 @@ namespace mediasoupclient
 
 	public:
 		void Close();
-		rtc::Thread* GetSignalingThread() const;
+		webrtc::Thread* GetSignalingThread() const;
 		nlohmann::json GetTransportStats();
 		void UpdateIceServers(const nlohmann::json& iceServerUris);
 		virtual void RestartIce(const nlohmann::json& iceParameters) = 0;
@@ -78,7 +78,7 @@ namespace mediasoupclient
 		// Got transport local and remote parameters.
 		bool transportReady{ false };
 		// Map of RTCTransceivers indexed by MID.
-		std::unordered_map<std::string, rtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
+		std::unordered_map<std::string, webrtc::scoped_refptr<webrtc::RtpTransceiverInterface>>
 		  mapMidTransceiver{};
 		// PeerConnection instance.
 		std::unique_ptr<PeerConnection> pc{ nullptr };
@@ -95,7 +95,7 @@ namespace mediasoupclient
 		struct SendResult
 		{
 			std::string localId;
-			rtc::scoped_refptr<webrtc::RtpSenderInterface> rtpSender{ nullptr };
+			webrtc::scoped_refptr<webrtc::RtpSenderInterface> rtpSender{ nullptr };
 			nlohmann::json rtpParameters;
 		};
 
@@ -107,29 +107,24 @@ namespace mediasoupclient
 		  const nlohmann::json& dtlsParameters,
 		  const nlohmann::json& sctpParameters,
 		  const PeerConnection::Options* peerConnectionOptions,
-		  const nlohmann::json& sendingRtpParametersByKind,
-		  const nlohmann::json& sendingRemoteRtpParametersByKind = nlohmann::json());
+		  const std::function<nlohmann::json(nlohmann::json&)> getSendExtendedRtpCapabilities);
 
 	public:
 		SendResult Send(
-		  rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track,
+		  webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track,
 		  std::vector<webrtc::RtpEncodingParameters>* encodings,
 		  const nlohmann::json* codecOptions,
 		  const nlohmann::json* codec);
 		void StopSending(const std::string& localId);
 		void ReplaceTrack(
-		  const std::string& localId, rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track);
+		  const std::string& localId, webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track);
 		void SetMaxSpatialLayer(const std::string& localId, uint8_t spatialLayer);
 		nlohmann::json GetSenderStats(const std::string& localId);
 		void RestartIce(const nlohmann::json& iceParameters) override;
 		DataChannel SendDataChannel(const std::string& label, webrtc::DataChannelInit dataChannelInit);
 
 	private:
-		// Generic sending RTP parameters for audio and video.
-		nlohmann::json sendingRtpParametersByKind;
-		// Generic sending RTP parameters for audio and video suitable for the SDP
-		// remote answer.
-		nlohmann::json sendingRemoteRtpParametersByKind;
+		const std::function<nlohmann::json(nlohmann::json&)> getSendExtendedRtpCapabilities;
 	};
 
 	class RecvHandler : public Handler
@@ -139,7 +134,7 @@ namespace mediasoupclient
 		{
 			std::string localId;
 			webrtc::RtpReceiverInterface* rtpReceiver{ nullptr };
-			rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track{ nullptr };
+			webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track{ nullptr };
 		};
 
 	public:

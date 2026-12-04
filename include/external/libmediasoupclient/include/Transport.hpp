@@ -17,7 +17,7 @@
 #include <memory> // unique_ptr
 #include <string>
 
-namespace rtc
+namespace webrtc
 {
 	class Thread;
 }
@@ -34,9 +34,9 @@ namespace mediasoupclient
 		class Listener
 		{
 		public:
-			virtual ~Listener() = default;
+			virtual ~Listener()                                                                             = default;
 			virtual std::future<void> OnConnect(Transport* transport, const nlohmann::json& dtlsParameters) = 0;
-			virtual void OnConnectionStateChange(Transport* transport, const std::string& connectionState) = 0;
+			virtual void OnConnectionStateChange(Transport* transport, const std::string& connectionState)  = 0;
 		};
 
 		/* Only child classes will create transport intances */
@@ -44,7 +44,6 @@ namespace mediasoupclient
 		Transport(
 		  Listener* listener,
 		  const std::string& id,
-		  const nlohmann::json* extendedRtpCapabilities,
 		  const nlohmann::json& appData);
 
 	public:
@@ -52,7 +51,7 @@ namespace mediasoupclient
 		const std::string& GetId() const;
 		bool IsClosed() const;
 		const std::string& GetConnectionState() const;
-		rtc::Thread* GetSignalingThread() const;
+		webrtc::Thread* GetSignalingThread() const;
 		nlohmann::json& GetAppData();
 		virtual void Close();
 		nlohmann::json GetStats() const;
@@ -71,8 +70,6 @@ namespace mediasoupclient
 	protected:
 		// Closed flag.
 		bool closed{ false };
-		// Extended RTP capabilities.
-		const nlohmann::json* extendedRtpCapabilities{ nullptr };
 		// SCTP max message size if enabled, null otherwise.
 		size_t maxSctpMessageSize{ 0u };
 		// Whether the Consumer for RTP probation has been created.
@@ -127,7 +124,7 @@ namespace mediasoupclient
 		  const nlohmann::json& dtlsParameters,
 		  const nlohmann::json& sctpParameters,
 		  const PeerConnection::Options* peerConnectionOptions,
-		  const nlohmann::json* extendedRtpCapabilities,
+		  const std::function<nlohmann::json(nlohmann::json&)>& getSendExtendedRtpCapabilities,
 		  const std::map<std::string, bool>* canProduceByKind,
 		  const nlohmann::json& appData);
 
@@ -137,7 +134,7 @@ namespace mediasoupclient
 	public:
 		Producer* Produce(
 		  Producer::Listener* producerListener,
-		  rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track,
+		  webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track,
 		  const std::vector<webrtc::RtpEncodingParameters>* encodings,
 		  const nlohmann::json* codecOptions,
 		  const nlohmann::json* codec,
@@ -161,7 +158,7 @@ namespace mediasoupclient
 		void OnClose(Producer* producer) override;
 		void OnClose(DataProducer* dataProducer) override;
 		void OnReplaceTrack(
-		  const Producer* producer, rtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track) override;
+		  const Producer* producer, webrtc::scoped_refptr<webrtc::MediaStreamTrackInterface> track) override;
 		void OnSetMaxSpatialLayer(const Producer* producer, uint8_t maxSpatialLayer) override;
 		nlohmann::json OnGetStats(const Producer* producer) override;
 
@@ -197,7 +194,7 @@ namespace mediasoupclient
 		  const nlohmann::json& dtlsParameters,
 		  const nlohmann::json& sctpParameters,
 		  const PeerConnection::Options* peerConnectionOptions,
-		  const nlohmann::json* extendedRtpCapabilities,
+		  const nlohmann::json* recvRtpCapabilities,
 		  const nlohmann::json& appData);
 
 		/* Device is the only one constructing Transports */
@@ -237,6 +234,8 @@ namespace mediasoupclient
 		std::unordered_map<std::string, DataConsumer*> dataConsumers;
 		// SendHandler instance.
 		std::unique_ptr<RecvHandler> recvHandler;
+		
+		const nlohmann::json* recvRtpCapabilities;
 	};
 } // namespace mediasoupclient
 #endif
