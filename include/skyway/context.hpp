@@ -5,7 +5,10 @@
 #ifndef SKYWAY_CONTEXT_HPP_
 #define SKYWAY_CONTEXT_HPP_
 
+#include <memory>
 #include <mutex>
+#include <optional>
+#include <string>
 
 #include <skyway/core/context.hpp>
 #include <skyway/core/interface/remote_member_plugin.hpp>
@@ -15,6 +18,7 @@
 #include <skyway/network/interface/websocket_client.hpp>
 #include "skyway/media/codec/video_codec.hpp"
 #include "skyway/media/device_manager.hpp"
+#include "skyway/media/types.hpp"
 
 namespace skyway {
 namespace media {
@@ -29,7 +33,7 @@ class PassthroughVideoEncoderFactoryTest;
 class Context {
 public:
     static const unsigned int kVersionMajor = 4;
-    static const unsigned int kVersionMinor = 3;
+    static const unsigned int kVersionMinor = 4;
     static const unsigned int kVersionPatch = 0;
 
     /// @brief Contextのイベントリスナ
@@ -127,8 +131,8 @@ public:
                      * @details
                      * `enabled`が`true`の場合、必ず設定する必要があります。
                      *
-                     * Linux SDK
-                     * では現在H.264のデコードに対応していないため、H.264を利用したPublicationをSubscribeすることはできません。
+                     * H.264を利用したPublicationをSubscribeするには、`video_codec_settings`で
+                     * H.264のデコーダー実装を指定する必要があります。
                      *
                      * 各SDKが対応するコーデックについては[こちら](https://skyway.ntt.com/en/docs/user-guide/commons/codecs/)に記載しております。
                      */
@@ -165,6 +169,26 @@ public:
         /// エコーキャンセラー等の音声処理は、Context全体で共有される1つの音声処理エンジンに対して
         /// 適用されるため、Context単位の設定となります。
         skyway::media::AudioProcessingOptions audio_processing;
+
+        /// @brief 映像コーデックごとに利用する実装の設定
+        /// @details
+        /// コーデックごとにエンコーダー/デコーダーの実装を指定します。
+        /// 未指定のコーデックは従来のソフトウェア実装が利用されます。
+        ///
+        /// Publish時の優先コーデックは本設定によって変わりません。
+        /// ハードウェアエンコーダーを利用してPublishするには、`codec_capabilities`で
+        /// 対象のコーデック(H.264の場合は`video/h264`)を指定してください。
+        ///
+        /// ハードウェアエンコーダーはサイマルキャスト(複数のencodings)に対応していません。
+        ///
+        /// 実行環境で利用可能なハードウェア実装は
+        /// `media::DeviceManager::GetHardwareVideoEncoderCapabilities`/
+        /// `GetHardwareVideoDecoderCapabilities`で取得できます。
+        ///
+        /// 対象のコーデックによって、利用にあたり特許ライセンスが必要となる場合があります。
+        /// 利用者の責任において、必要なライセンスを必ず確認してください。
+        /// H.264の場合は[H.264ライセンスについて](https://skyway.ntt.com/ja/docs/user-guide/commons/codecs/#h-264%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)をご確認ください。
+        skyway::media::VideoCodecSettings video_codec_settings;
 
         /// @brief RTPに関する設定
         Rtp rtp;

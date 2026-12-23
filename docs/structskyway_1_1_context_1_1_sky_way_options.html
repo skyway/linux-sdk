@@ -138,6 +138,9 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>enable_webrtc_log</b>
 <tr class="memitem:a38402c30242a9052fa7bab0bfacaae29" id="r_a38402c30242a9052fa7bab0bfacaae29"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structskyway_1_1media_1_1_audio_processing_options.html">skyway::media::AudioProcessingOptions</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structskyway_1_1_context_1_1_sky_way_options.html#a38402c30242a9052fa7bab0bfacaae29">audio_processing</a></td></tr>
 <tr class="memdesc:a38402c30242a9052fa7bab0bfacaae29"><td class="mdescLeft">&#160;</td><td class="mdescRight">音声処理に関する設定  <br /></td></tr>
 <tr class="separator:a38402c30242a9052fa7bab0bfacaae29"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40ac444bfad8fc72c4a0c6c0ac50ee7f" id="r_a40ac444bfad8fc72c4a0c6c0ac50ee7f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structskyway_1_1media_1_1_video_codec_settings.html">skyway::media::VideoCodecSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structskyway_1_1_context_1_1_sky_way_options.html#a40ac444bfad8fc72c4a0c6c0ac50ee7f">video_codec_settings</a></td></tr>
+<tr class="memdesc:a40ac444bfad8fc72c4a0c6c0ac50ee7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">映像コーデックごとに利用する実装の設定  <br /></td></tr>
+<tr class="separator:a40ac444bfad8fc72c4a0c6c0ac50ee7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace37c5935f4c6d4a63f7c0920ef05cfa" id="r_ace37c5935f4c6d4a63f7c0920ef05cfa"><td class="memItemLeft" align="right" valign="top"><a id="ace37c5935f4c6d4a63f7c0920ef05cfa" name="ace37c5935f4c6d4a63f7c0920ef05cfa"></a>
 <a class="el" href="structskyway_1_1_context_1_1_sky_way_options_1_1_rtp.html">Rtp</a>&#160;</td><td class="memItemRight" valign="bottom"><b>rtp</b></td></tr>
 <tr class="memdesc:ace37c5935f4c6d4a63f7c0920ef05cfa"><td class="mdescLeft">&#160;</td><td class="mdescRight">RTPに関する設定 <br /></td></tr>
@@ -178,6 +181,27 @@ bool&#160;</td><td class="memItemRight" valign="bottom"><b>enable_webrtc_log</b>
 
 <p>音声処理に関する設定 </p>
 <p>エコーキャンセラー等の音声処理は、Context全体で共有される1つの音声処理エンジンに対して 適用されるため、Context単位の設定となります。 </p>
+
+</div>
+</div>
+<a id="a40ac444bfad8fc72c4a0c6c0ac50ee7f" name="a40ac444bfad8fc72c4a0c6c0ac50ee7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40ac444bfad8fc72c4a0c6c0ac50ee7f">&#9670;&#160;</a></span>video_codec_settings</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structskyway_1_1media_1_1_video_codec_settings.html">skyway::media::VideoCodecSettings</a> skyway::Context::SkyWayOptions::video_codec_settings</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>映像コーデックごとに利用する実装の設定 </p>
+<p>コーデックごとにエンコーダー/デコーダーの実装を指定します。 未指定のコーデックは従来のソフトウェア実装が利用されます。</p>
+<p>Publish時の優先コーデックは本設定によって変わりません。 ハードウェアエンコーダーを利用してPublishするには、<code>codec_capabilities</code>で 対象のコーデック(H.264の場合は<code>video/h264</code>)を指定してください。</p>
+<p>ハードウェアエンコーダーはサイマルキャスト(複数のencodings)に対応していません。</p>
+<p>実行環境で利用可能なハードウェア実装は <code><a class="el" href="classskyway_1_1media_1_1_device_manager.html#ae1927f1dcc6f0b035c78470496b424fb" title="実行環境で利用可能なハードウェア映像エンコーダーの一覧を取得します。">media::DeviceManager::GetHardwareVideoEncoderCapabilities</a></code>/ <code>GetHardwareVideoDecoderCapabilities</code>で取得できます。</p>
+<p>対象のコーデックによって、利用にあたり特許ライセンスが必要となる場合があります。 利用者の責任において、必要なライセンスを必ず確認してください。 H.264の場合は<a href="https://skyway.ntt.com/ja/docs/user-guide/commons/codecs/#h-264%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">H.264ライセンスについて</a>をご確認ください。 </p>
 
 </div>
 </div>

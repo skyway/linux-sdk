@@ -1,9 +1,6 @@
 var searchData=
 [
-  ['parameters_0',['parameters',['../structskyway_1_1room_1_1_codec.html#a05c2cbbd9003d032d2d6c002bba0ec3d',1,'skyway::room::Codec']]],
-  ['params_1',['params',['../structskyway_1_1room_1_1_web_r_t_c_stats_report.html#a873e7cf6dbaa2244febd771ba3b69853',1,'skyway::room::WebRTCStatsReport']]],
-  ['preferred_5fencoding_5fid_2',['preferred_encoding_id',['../structskyway_1_1room_1_1interface_1_1_local_room_member_1_1_subscription_options.html#acd99f4aa014c14b7bfef373755a01374',1,'skyway::room::interface::LocalRoomMember::SubscriptionOptions']]],
-  ['preferred_5fframerate_3',['preferred_framerate',['../structskyway_1_1media_1_1_stream_factory_1_1_capture_options.html#ae647dec56b76d7fb717188e0e97481b0',1,'skyway::media::StreamFactory::CaptureOptions']]],
-  ['preferred_5fheight_4',['preferred_height',['../structskyway_1_1media_1_1_stream_factory_1_1_capture_options.html#a2bcd122b16f580cdff167bdd4d065d5c',1,'skyway::media::StreamFactory::CaptureOptions']]],
-  ['preferred_5fwidth_5',['preferred_width',['../structskyway_1_1media_1_1_stream_factory_1_1_capture_options.html#ad30d70929c2478227789db2d0bf7a095',1,'skyway::media::StreamFactory::CaptureOptions']]]
+  ['name_0',['name',['../structskyway_1_1media_1_1stream_1_1interface_1_1local_1_1_local_data_stream_1_1_subscriber.html#a7ce612f115c221f219fa75f63fb0a782',1,'skyway::media::stream::interface::local::LocalDataStream::Subscriber::name'],['../structskyway_1_1room_1_1interface_1_1_room_init_options.html#a7dd0b0fbccf9e69a9024801f12bc6a49',1,'skyway::room::interface::RoomInitOptions::name'],['../structskyway_1_1room_1_1interface_1_1_room_query.html#a9f42bd9763b982f80b9580352f796f9e',1,'skyway::room::interface::RoomQuery::name'],['../structskyway_1_1room_1_1interface_1_1_room_member_init_options.html#a35206c18b4cdd997d89e6d4afc96e36d',1,'skyway::room::interface::RoomMemberInitOptions::name']]],
+  ['noise_5fsuppression_1',['noise_suppression',['../structskyway_1_1media_1_1_audio_processing_options.html#a70761a52f6b866377d837163c6ea3a9e',1,'skyway::media::AudioProcessingOptions']]],
+  ['nvidia_5fvideo_5fcodec_2',['nvidia_video_codec',['../structskyway_1_1media_1_1_video_codec_settings.html#a656955ccaa46c39414ef76d4501f4f19',1,'skyway::media::VideoCodecSettings']]]
 ];

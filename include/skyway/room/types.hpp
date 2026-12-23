@@ -56,7 +56,7 @@ struct [[deprecated]] WebRTCStats {
 
 /// @brief コーデック情報
 struct Codec {
-    /// @brief Dtxオプションを適応するかのオプション
+    /// @brief コーデックのパラメーター
     struct Parameters {
         std::optional<bool> use_dtx;
     };

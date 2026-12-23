@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['turnpolicy_0',['TurnPolicy',['../domain_8hpp.html#accd3a9f0e78b9c2a253fb89d9894f414',1,'skyway::domain']]]
+  ['side_0',['Side',['../domain_8hpp.html#ad5fe49feb413f1ea7b00fe3cc2163afc',1,'skyway::domain']]],
+  ['subscriptionstate_1',['SubscriptionState',['../room_2types_8hpp.html#adf7aac70c78942eddc44f66d2eb06aa5',1,'skyway::room']]]
 ];

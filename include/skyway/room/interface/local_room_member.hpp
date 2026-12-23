@@ -49,6 +49,8 @@ public:
         /// @brief コーデック一覧
         std::vector<Codec> codec_capabilities;
         /// @brief エンコーディング一覧
+        /// @details
+        /// ハードウェアエンコーダーはサイマルキャスト(複数のencodings)に対応していません。
         std::vector<Encoding> encodings;
         /// @brief `Publish`時の公開状態
         bool is_enabled = true;

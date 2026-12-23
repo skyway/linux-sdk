@@ -5,6 +5,10 @@
 #ifndef SKYWAY_MEDIA_DEVICE_MANAGER_HPP_
 #define SKYWAY_MEDIA_DEVICE_MANAGER_HPP_
 
+#include <memory>
+#include <string>
+#include <vector>
+
 #include <api/create_peerconnection_factory.h>
 #include <api/media_stream_interface.h>
 #include <audio/audio_transport_impl.h>
@@ -15,7 +19,7 @@
 #include <pc/local_audio_source.h>
 
 #include "skyway/global/logger.hpp"
-#include "skyway/media/types.hpp"
+#include "skyway/media/video_codec_support.hpp"
 
 namespace skyway {
 namespace media {
@@ -58,9 +62,20 @@ public:
     /// @brief 利用する音声出力デバイスの設定します。
     static bool SetPlayoutDevice(AudioDevice device);
 
+    /// @brief 実行環境で利用可能なハードウェア映像エンコーダーの一覧を取得します。
+    /// @details
+    /// リストに含まれるコーデックとバックエンドの組み合わせが利用可能であることを表します。
+    static std::vector<HardwareVideoCodecCapability> GetHardwareVideoEncoderCapabilities();
+
+    /// @brief 実行環境で利用可能なハードウェア映像デコーダーの一覧を取得します。
+    /// @details
+    /// リストに含まれるコーデックとバックエンドの組み合わせが利用可能であることを表します。
+    static std::vector<HardwareVideoCodecCapability> GetHardwareVideoDecoderCapabilities();
+
     /// @cond INTERNAL_SECTION
     static void Init(AudioBackendType audio_backend,
                      const AudioProcessingOptions &audio_processing_options,
+                     const ResolvedVideoCodecSettings &video_codec_settings,
                      skyway::global::Logger *logger);
     static rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface> GetPeerConnectionFactory();
     static void Dispose();

@@ -138,7 +138,7 @@ $(document).ready(function(){initNavTree('structskyway_1_1_context_1_1_sky_way_o
 
 <p>RTP映像入力のコーデック </p>
 <p><code>enabled</code>が<code>true</code>の場合、必ず設定する必要があります。</p>
-<p>Linux SDK では現在H.264のデコードに対応していないため、H.264を利用したPublicationをSubscribeすることはできません。</p>
+<p>H.264を利用したPublicationをSubscribeするには、<code>video_codec_settings</code>で H.264のデコーダー実装を指定する必要があります。</p>
 <p>各SDKが対応するコーデックについては<a href="https://skyway.ntt.com/en/docs/user-guide/commons/codecs/">こちら</a>に記載しております。 </p>
 
 </div>
