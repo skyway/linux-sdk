@@ -15,8 +15,8 @@ inline constexpr std::string_view kDefaultH264ProfileLevelId = "42e01f";
 /**
  * @brief H264コーデック
  * @details
- * Linux SDK
- * では現在H.264のデコードに対応していないため、このコーデックを利用したPublicationをSubscribeすることはできません。
+ * このコーデックを利用したPublicationをSubscribeするには、`SkyWayOptions::video_codec_settings`で
+ * H.264のデコーダー実装を指定する必要があります。
  *
  * 各SDKが対応するコーデックについては[こちら](https://skyway.ntt.com/en/docs/user-guide/commons/codecs/)に記載しております。
  */

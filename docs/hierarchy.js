@@ -17,6 +17,7 @@ var hierarchy =
         [ "skyway::media::rtp::RtpCapturerVideoSource", "classskyway_1_1media_1_1rtp_1_1_rtp_capturer_video_source.html", null ]
       ] ]
     ] ],
+    [ "skyway::media::VideoCodecSettings::Codec", "structskyway_1_1media_1_1_video_codec_settings_1_1_codec.html", null ],
     [ "skyway::room::Codec", "structskyway_1_1room_1_1_codec.html", null ],
     [ "skyway::Context", "classskyway_1_1_context.html", null ],
     [ "skyway::media::DeviceManager", "classskyway_1_1media_1_1_device_manager.html", null ],
@@ -34,6 +35,7 @@ var hierarchy =
     ] ],
     [ "skyway::room::interface::RoomPublication::EventListener", "classskyway_1_1room_1_1interface_1_1_room_publication_1_1_event_listener.html", null ],
     [ "skyway::room::interface::RoomSubscription::EventListener", "classskyway_1_1room_1_1interface_1_1_room_subscription_1_1_event_listener.html", null ],
+    [ "skyway::media::HardwareVideoCodecCapability", "structskyway_1_1media_1_1_hardware_video_codec_capability.html", null ],
     [ "skyway::media::interface::I420Frame", "structskyway_1_1media_1_1interface_1_1_i420_frame.html", null ],
     [ "skyway::media::interface::I420VideoRendererOptions", "structskyway_1_1media_1_1interface_1_1_i420_video_renderer_options.html", null ],
     [ "skyway::Context::SkyWayOptions::Rtp::Input", "structskyway_1_1_context_1_1_sky_way_options_1_1_rtp_1_1_input.html", null ],
@@ -52,6 +54,7 @@ var hierarchy =
     [ "rtc::LogSink", null, [
       [ "skyway::global::Logger", "classskyway_1_1global_1_1_logger.html", null ]
     ] ],
+    [ "skyway::media::VideoCodecSettings::NvidiaVideoCodecOptions", "structskyway_1_1media_1_1_video_codec_settings_1_1_nvidia_video_codec_options.html", null ],
     [ "webrtc::RtpVideoStreamReceiver2::OnCompleteFrameCallback", null, [
       [ "skyway::media::rtp::RtpCapturerVideoSource", "classskyway_1_1media_1_1rtp_1_1_rtp_capturer_video_source.html", null ]
     ] ],
@@ -139,12 +142,15 @@ var hierarchy =
     [ "skyway::media::stream::interface::local::LocalDataStream::Subscriber", "structskyway_1_1media_1_1stream_1_1interface_1_1local_1_1_local_data_stream_1_1_subscriber.html", null ],
     [ "skyway::room::interface::LocalRoomMember::SubscriptionOptions", "structskyway_1_1room_1_1interface_1_1_local_room_member_1_1_subscription_options.html", null ],
     [ "skyway::Context::SkyWayOptions::Token", "structskyway_1_1_context_1_1_sky_way_options_1_1_token.html", null ],
+    [ "skyway::media::VideoCodecSettings::V4l2M2mOptions", "structskyway_1_1media_1_1_video_codec_settings_1_1_v4l2_m2m_options.html", null ],
     [ "skyway::media::V4l2VideoRendererOptions", "structskyway_1_1media_1_1_v4l2_video_renderer_options.html", null ],
+    [ "skyway::media::VideoCodecSettings::VaapiOptions", "structskyway_1_1media_1_1_video_codec_settings_1_1_vaapi_options.html", null ],
     [ "skyway::Context::SkyWayOptions::Rtp::Input::Video", "structskyway_1_1_context_1_1_sky_way_options_1_1_rtp_1_1_input_1_1_video.html", null ],
     [ "skyway::media::codec::VideoCodec", "structskyway_1_1media_1_1codec_1_1_video_codec.html", [
       [ "skyway::media::codec::H264", "structskyway_1_1media_1_1codec_1_1_h264.html", null ],
       [ "skyway::media::codec::VP8", "structskyway_1_1media_1_1codec_1_1_v_p8.html", null ]
     ] ],
+    [ "skyway::media::VideoCodecSettings", "structskyway_1_1media_1_1_video_codec_settings.html", null ],
     [ "skyway::media::DeviceManager::VideoDevice", "structskyway_1_1media_1_1_device_manager_1_1_video_device.html", null ],
     [ "rtc::VideoSinkInterface", null, [
       [ "skyway::media::interface::VideoRenderer", "classskyway_1_1media_1_1interface_1_1_video_renderer.html", [

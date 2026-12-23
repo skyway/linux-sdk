@@ -1,11 +1,19 @@
 var searchData=
 [
   ['v_0',['v',['../structskyway_1_1media_1_1interface_1_1_i420_frame.html#a151e0671987dc00127702badbd714438',1,'skyway::media::interface::I420Frame']]],
-  ['v4l2videorenderer_1',['v4l2videorenderer',['../classskyway_1_1media_1_1_v4l2_video_renderer.html',1,'skyway::media::V4l2VideoRenderer'],['../classskyway_1_1media_1_1_v4l2_video_renderer.html#a0db3a0d25cb1d8668ec5ff1326116dda',1,'skyway::media::V4l2VideoRenderer::V4l2VideoRenderer()']]],
-  ['v4l2videorendereroptions_2',['V4l2VideoRendererOptions',['../structskyway_1_1media_1_1_v4l2_video_renderer_options.html',1,'skyway::media']]],
-  ['video_3',['video',['../structskyway_1_1_context_1_1_sky_way_options_1_1_rtp_1_1_input_1_1_video.html',1,'skyway::Context::SkyWayOptions::Rtp::Input::Video'],['../structskyway_1_1_context_1_1_sky_way_options_1_1_rtp_1_1_input.html#a14ee89f32500d43204bd7a2e36e169c7',1,'skyway::Context::SkyWayOptions::Rtp::Input::video']]],
-  ['videocodec_4',['VideoCodec',['../structskyway_1_1media_1_1codec_1_1_video_codec.html',1,'skyway::media::codec']]],
-  ['videodevice_5',['VideoDevice',['../structskyway_1_1media_1_1_device_manager_1_1_video_device.html',1,'skyway::media::DeviceManager']]],
-  ['videorenderer_6',['VideoRenderer',['../classskyway_1_1media_1_1interface_1_1_video_renderer.html',1,'skyway::media::interface']]],
-  ['vp8_7',['VP8',['../structskyway_1_1media_1_1codec_1_1_v_p8.html',1,'skyway::media::codec']]]
+  ['v4l2_5fm2m_1',['v4l2_m2m',['../structskyway_1_1media_1_1_video_codec_settings.html#a42ab83b889fc893cb6a48ef5f8600b47',1,'skyway::media::VideoCodecSettings']]],
+  ['v4l2m2moptions_2',['V4l2M2mOptions',['../structskyway_1_1media_1_1_video_codec_settings_1_1_v4l2_m2m_options.html',1,'skyway::media::VideoCodecSettings']]],
+  ['v4l2videorenderer_3',['v4l2videorenderer',['../classskyway_1_1media_1_1_v4l2_video_renderer.html',1,'skyway::media::V4l2VideoRenderer'],['../classskyway_1_1media_1_1_v4l2_video_renderer.html#a0db3a0d25cb1d8668ec5ff1326116dda',1,'skyway::media::V4l2VideoRenderer::V4l2VideoRenderer()']]],
+  ['v4l2videorendereroptions_4',['V4l2VideoRendererOptions',['../structskyway_1_1media_1_1_v4l2_video_renderer_options.html',1,'skyway::media']]],
+  ['vaapi_5',['vaapi',['../structskyway_1_1media_1_1_video_codec_settings.html#afd0443876a7c63cfc2b555eb0560a4c5',1,'skyway::media::VideoCodecSettings']]],
+  ['vaapioptions_6',['VaapiOptions',['../structskyway_1_1media_1_1_video_codec_settings_1_1_vaapi_options.html',1,'skyway::media::VideoCodecSettings']]],
+  ['video_7',['video',['../structskyway_1_1_context_1_1_sky_way_options_1_1_rtp_1_1_input_1_1_video.html',1,'skyway::Context::SkyWayOptions::Rtp::Input::Video'],['../structskyway_1_1_context_1_1_sky_way_options_1_1_rtp_1_1_input.html#a14ee89f32500d43204bd7a2e36e169c7',1,'skyway::Context::SkyWayOptions::Rtp::Input::video']]],
+  ['video_5fcodec_5fsettings_8',['video_codec_settings',['../structskyway_1_1_context_1_1_sky_way_options.html#a40ac444bfad8fc72c4a0c6c0ac50ee7f',1,'skyway::Context::SkyWayOptions']]],
+  ['videocodec_9',['VideoCodec',['../structskyway_1_1media_1_1codec_1_1_video_codec.html',1,'skyway::media::codec']]],
+  ['videocodechardwarebackend_10',['VideoCodecHardwareBackend',['../media_2types_8hpp.html#a656b7b3d22d05c6d6e41e156a16bc16b',1,'skyway::media']]],
+  ['videocodecimplementation_11',['VideoCodecImplementation',['../media_2types_8hpp.html#af3e8f6093cfbad5342fc1fc150f994d3',1,'skyway::media']]],
+  ['videocodecsettings_12',['VideoCodecSettings',['../structskyway_1_1media_1_1_video_codec_settings.html',1,'skyway::media']]],
+  ['videodevice_13',['VideoDevice',['../structskyway_1_1media_1_1_device_manager_1_1_video_device.html',1,'skyway::media::DeviceManager']]],
+  ['videorenderer_14',['VideoRenderer',['../classskyway_1_1media_1_1interface_1_1_video_renderer.html',1,'skyway::media::interface']]],
+  ['vp8_15',['VP8',['../structskyway_1_1media_1_1codec_1_1_v_p8.html',1,'skyway::media::codec']]]
 ];

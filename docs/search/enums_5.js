@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['roomstate_0',['RoomState',['../room_2types_8hpp.html#a2aed480f81cbea9916c4a7f41a383223',1,'skyway::room']]],
-  ['roomtype_1',['RoomType',['../room_2types_8hpp.html#a9e59158b1c0307a12d71616e33f978c1',1,'skyway::room']]]
+  ['publicationstate_0',['PublicationState',['../room_2types_8hpp.html#a70dd6431bf2902b6464cb2089995cd0a',1,'skyway::room']]],
+  ['publicationtype_1',['PublicationType',['../domain_8hpp.html#a2dc8b11ad3097551aa19a10226e1a530',1,'skyway::domain']]]
 ];

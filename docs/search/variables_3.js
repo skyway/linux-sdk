@@ -1,7 +1,5 @@
 var searchData=
 [
-  ['echo_5fcancellation_0',['echo_cancellation',['../structskyway_1_1media_1_1_audio_processing_options.html#a45a77076dd590fdfc3ffaf063de9f979',1,'skyway::media::AudioProcessingOptions']]],
-  ['enable_5fwebrtc_5flog_1',['enable_webrtc_log',['../structskyway_1_1_context_1_1_sky_way_options.html#a096dc2fb87930b564a6aff7977fd27e5',1,'skyway::Context::SkyWayOptions']]],
-  ['enabled_2',['enabled',['../structskyway_1_1_context_1_1_sky_way_options_1_1_rtp_1_1_input_1_1_video.html#a626ae1b65810da585f926cd43bb01da2',1,'skyway::Context::SkyWayOptions::Rtp::Input::Video']]],
-  ['encodings_3',['encodings',['../structskyway_1_1room_1_1interface_1_1_local_room_member_1_1_publication_options.html#a26d3009cf48a850fea1da97b3782337d',1,'skyway::room::interface::LocalRoomMember::PublicationOptions']]]
+  ['decoder_0',['decoder',['../structskyway_1_1media_1_1_video_codec_settings_1_1_codec.html#ad042b9495e89806b1d9d4e4f9aa519fb',1,'skyway::media::VideoCodecSettings::Codec']]],
+  ['decoder_5fdevice_1',['decoder_device',['../structskyway_1_1media_1_1_video_codec_settings_1_1_v4l2_m2m_options.html#a59c6584e7669b89baa69dc60545e1f7e',1,'skyway::media::VideoCodecSettings::V4l2M2mOptions::decoder_device'],['../structskyway_1_1media_1_1_video_codec_settings_1_1_vaapi_options.html#add1fb6bd894182984270db1e3c6b3f77',1,'skyway::media::VideoCodecSettings::VaapiOptions::decoder_device']]]
 ];
